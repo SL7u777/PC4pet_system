@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="row justify-content-center">
+<div class="col-md-7">
+<div class="card p-4">
+    <h4 class="fw-bold mb-1"><i class="bi bi-exclamation-triangle-fill text-danger"></i> Reportar Mascota Perdida</h4>
+    <p class="text-muted small mb-4">Completa el formulario. Se notificara automaticamente a los cuidadores activos en tu zona.</p>
+
+    <form method="POST" enctype="multipart/form-data">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Nombre de la mascota *</label>
+                <input type="text" name="name" class="form-control" value="{{ form.get('name','') }}" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Especie *</label>
+                <select name="species" class="form-select" required>
+                    <option value="">-- Selecciona --</option>
+                    <option value="Perro" {{ 'selected' if form.get('species')=='Perro' }}>Perro</option>
+                    <option value="Gato" {{ 'selected' if form.get('species')=='Gato' }}>Gato</option>
+                    <option value="Ave" {{ 'selected' if form.get('species')=='Ave' }}>Ave</option>
+                    <option value="Reptil" {{ 'selected' if form.get('species')=='Reptil' }}>Reptil</option>
+                    <option value="Otro" {{ 'selected' if form.get('species')=='Otro' }}>Otro</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Raza</label>
+                <input type="text" name="breed" class="form-control" value="{{ form.get('breed','') }}">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Nombre del dueno</label>
+                <input type="text" name="owner_name" class="form-control" value="{{ form.get('owner_name','') }}">
+            </div>
+            <div class="col-12">
+                <label class="form-label fw-semibold">Descripcion</label>
+                <textarea name="description" class="form-control" rows="3">{{ form.get('description','') }}</textarea>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Latitud * <small class="text-muted">(ej: -12.0464)</small></label>
+                <input type="text" name="lat" class="form-control" value="{{ form.get('lat','') }}" placeholder="-12.0464" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Longitud * <small class="text-muted">(ej: -77.0428)</small></label>
+                <input type="text" name="lng" class="form-control" value="{{ form.get('lng','') }}" placeholder="-77.0428" required>
+            </div>
+            <div class="col-12">
+                <label class="form-label fw-semibold">Foto de la mascota</label>
+                <input type="file" name="photo" class="form-control" accept=".jpg,.jpeg,.png">
+            </div>
+        </div>
+        <div class="mt-4 d-flex gap-2">
+            <button type="submit" class="btn btn-danger px-4">
+                <i class="bi bi-send"></i> Reportar perdida
+            </button>
+            <a href="/" class="btn btn-outline-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+</div>
+</div>
+
+{% endblock %}

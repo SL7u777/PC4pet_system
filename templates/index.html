@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="row mb-4">
+    <div class="col">
+        <h2 class="fw-bold"><i class="bi bi-paw-fill text-warning"></i> Panel Principal</h2>
+        <p class="text-muted">Sistema de reporte y alerta de mascotas perdidas</p>
+    </div>
+</div>
+
+<!-- Estadisticas -->
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card text-center p-3">
+            <div class="display-4 text-danger fw-bold">{{ total_lost }}</div>
+            <div class="text-muted">Mascotas perdidas</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center p-3">
+            <div class="display-4 text-success fw-bold">{{ total_users }}</div>
+            <div class="text-muted">Cuidadores registrados</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center p-3">
+            <div class="display-4 text-primary fw-bold">{{ total_notifs }}</div>
+            <div class="text-muted">Alertas enviadas</div>
+        </div>
+    </div>
+</div>
+
+<!-- Acciones rapidas -->
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card p-4 h-100">
+            <h5><i class="bi bi-exclamation-triangle-fill text-danger"></i> Reporte de Perdida</h5>
+            <p class="text-muted small">Registra tu mascota como perdida. El sistema notifica automaticamente a los cuidadores activos en tu zona.</p>
+            <a href="/lost" class="btn btn-danger mt-auto">Reportar mascota perdida</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-4 h-100">
+            <h5><i class="bi bi-image-fill text-primary"></i> Busqueda por Imagen</h5>
+            <p class="text-muted small">Sube una foto y selecciona tu intencion: Adopcion, Venta o Verificar Perdida.</p>
+            <a href="/search" class="btn btn-primary mt-auto">Buscar por imagen</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-4 h-100">
+            <h5><i class="bi bi-people-fill text-success"></i> Red de Cuidadores</h5>
+            <p class="text-muted small">Registrate como cuidador, define tus restricciones de servicio, activa o desactiva alertas y recibe calificaciones de duenos.</p>
+            <a href="/caregivers" class="btn btn-success mt-auto">Ver cuidadores</a>
+        </div>
+    </div>
+</div>
+
+<!-- Reportes recientes -->
+{% if recent %}
+<h5 class="fw-bold mt-2">Reportes recientes</h5>
+<div class="row g-3">
+    {% for pet in recent %}
+    <div class="col-md-3">
+        <div class="card p-3">
+            {% if pet.photo %}
+                <img src="/static/uploads/{{ pet.photo }}" class="img-fluid rounded mb-2" style="height:120px;object-fit:cover">
+            {% else %}
+                <div class="bg-light rounded mb-2 d-flex align-items-center justify-content-center" style="height:120px">
+                    <i class="bi bi-paw fs-1 text-secondary"></i>
+                </div>
+            {% endif %}
+            <strong>{{ pet.name }}</strong>
+            <small class="text-muted d-block">{{ pet.species }} &mdash; {{ pet.breed or 'Sin raza' }}</small>
+            <span class="badge bg-danger mt-1">Perdido</span>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% endblock %}

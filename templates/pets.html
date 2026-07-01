@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold mb-0"><i class="bi bi-search-heart text-danger"></i> Mascotas Perdidas</h4>
+    <a href="/lost" class="btn btn-danger btn-sm"><i class="bi bi-plus"></i> Reportar nueva perdida</a>
+</div>
+
+{% if not pets %}
+<div class="alert alert-secondary">No hay mascotas reportadas como perdidas.</div>
+{% else %}
+<div class="row g-3">
+    {% for pet in pets %}
+    <div class="col-md-4">
+        <div class="card h-100">
+            {% if pet.photo %}
+                <img src="/static/uploads/{{ pet.photo }}" class="card-img-top" style="height:180px;object-fit:cover">
+            {% else %}
+                <div class="bg-light d-flex align-items-center justify-content-center" style="height:180px">
+                    <i class="bi bi-paw fs-1 text-secondary"></i>
+                </div>
+            {% endif %}
+            <div class="card-body">
+                <h5 class="card-title fw-bold">{{ pet.name }}</h5>
+                <p class="card-text mb-1"><strong>Especie:</strong> {{ pet.species }}</p>
+                <p class="card-text mb-1"><strong>Raza:</strong> {{ pet.breed or 'Desconocida' }}</p>
+                {% if pet.description %}
+                <p class="card-text text-muted small">{{ pet.description }}</p>
+                {% endif %}
+                <p class="card-text small"><i class="bi bi-geo-alt"></i> {{ pet.lat }}, {{ pet.lng }}</p>
+                <div class="d-flex justify-content-between align-items-center mt-2">
+                    <span class="badge bg-danger">Perdido</span>
+                    <small class="text-muted">{{ pet.created_at[:10] }}</small>
+                </div>
+                <a href="/sighting" class="btn btn-outline-info btn-sm w-100 mt-2">
+                    <i class="bi bi-eye"></i> Reportar avistamiento
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% endblock %}

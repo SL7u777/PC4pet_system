@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="row justify-content-center">
+<div class="col-md-7">
+<div class="card p-4">
+    <h4 class="fw-bold mb-1"><i class="bi bi-eye-fill text-info"></i> Registrar Avistamiento</h4>
+    <p class="text-muted small mb-4">
+        Cualquier ciudadano puede reportar haber visto una mascota perdida. Tu identidad no se comparte con el dueno (RF 1.3 / RNF 1.2).
+    </p>
+
+    <form method="POST" enctype="multipart/form-data">
+        <div class="row g-3">
+            <div class="col-12">
+                <label class="form-label fw-semibold">Mascota relacionada (opcional)</label>
+                <select name="pet_id" class="form-select">
+                    <option value="">-- No se / No esta en la lista --</option>
+                    {% for p in pets %}
+                    <option value="{{ p.id }}">{{ p.name }} ({{ p.species }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Latitud * <small class="text-muted">(ej: -12.0464)</small></label>
+                <input type="text" name="lat" class="form-control" placeholder="-12.0464" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Longitud * <small class="text-muted">(ej: -77.0428)</small></label>
+                <input type="text" name="lng" class="form-control" placeholder="-77.0428" required>
+            </div>
+            <div class="col-12">
+                <label class="form-label fw-semibold">Descripcion del avistamiento</label>
+                <textarea name="description" class="form-control" rows="3" placeholder="Donde lo viste, como estaba, etc."></textarea>
+            </div>
+            <div class="col-12">
+                <label class="form-label fw-semibold">Foto (opcional)</label>
+                <input type="file" name="photo" class="form-control" accept=".jpg,.jpeg,.png">
+            </div>
+        </div>
+        <div class="mt-4 d-flex gap-2">
+            <button type="submit" class="btn btn-info text-white px-4">
+                <i class="bi bi-send"></i> Enviar avistamiento
+            </button>
+            <a href="/" class="btn btn-outline-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+</div>
+</div>
+
+{% endblock %}

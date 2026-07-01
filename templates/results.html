@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="d-flex align-items-center gap-3 mb-4">
+    <a href="/search" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left"></i> Nueva busqueda</a>
+    <h4 class="fw-bold mb-0">Resultados: {{ results.intencion }}</h4>
+</div>
+
+{% if photo %}
+<div class="mb-4">
+    <img src="/static/uploads/{{ photo }}" class="rounded shadow-sm" style="max-height:180px">
+    <small class="text-muted d-block mt-1">Imagen analizada</small>
+</div>
+{% endif %}
+
+{% if results.intencion == 'Adopcion' %}
+<div class="row g-3">
+    {% for r in results.resultados %}
+    <div class="col-md-4">
+        <div class="card p-3 border-start border-success border-3">
+            <h6 class="fw-bold">{{ r.name }}</h6>
+            <span class="badge bg-success mb-2">{{ r.tipo }}</span>
+            <p class="small mb-1"><i class="bi bi-envelope"></i> {{ r.contacto }}</p>
+            <p class="small text-muted">{{ r.disponibles }} mascotas disponibles</p>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% elif results.intencion == 'Venta' %}
+<div class="row g-3">
+    {% for r in results.resultados %}
+    <div class="col-md-4">
+        <div class="card p-3 border-start border-primary border-3">
+            <h6 class="fw-bold">{{ r.name }}</h6>
+            <span class="badge bg-primary mb-2">{{ r.tipo }}</span>
+            <p class="small mb-1"><i class="bi bi-envelope"></i> {{ r.contacto }}</p>
+            <p class="small text-muted"><i class="bi bi-patch-check"></i> Licencia: {{ r.licencia }}</p>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% elif results.intencion == 'Verificar Perdida' %}
+{% if results.resultados %}
+<div class="table-responsive">
+<table class="table table-hover align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>Nombre</th>
+            <th>Especie</th>
+            <th>Raza</th>
+            <th>Coordenadas</th>
+            <th>Reportado</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for r in results.resultados %}
+        <tr>
+            <td><strong>{{ r.name }}</strong></td>
+            <td>{{ r.especie }}</td>
+            <td>{{ r.raza }}</td>
+            <td><small class="text-muted">{{ r.coordenadas }}</small></td>
+            <td><small class="text-muted">{{ r.reportado }}</small></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% else %}
+<div class="alert alert-info">
+    <i class="bi bi-info-circle"></i> No hay mascotas perdidas registradas actualmente en el sistema.
+</div>
+{% endif %}
+{% endif %}
+
+{% endblock %}
